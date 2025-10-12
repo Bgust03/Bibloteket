@@ -3,8 +3,9 @@
     internal class Program
     {
         static string[] books = { "Lucia är död", "Kvinnorna", "Artens överlevnad", "Hon som blev kvar", "Vargars lek" };
-        static int[] amountOfBooks = { 11, 9, 7, 3, 13 };
-        static string[] borrowedBooks = new string[5];
+        static int[] amountOfBooks = { 11, 9, 7, 8, 13 };
+        static string[] borrowedBooksNames = { " ", " ", " ", " ", " " };
+        static int[] borrowedBooksAmount = { 0, 0, 0, 0, 0};
         static void Main(string[] args)
         {
             string[] AccountUsernames = { "liam", "linus", "jonahs", "helena", "nemo" };
@@ -18,7 +19,6 @@
             while (programRun)
             {
                 Console.WriteLine("Välkommen till Bibloteket!\n");
-                Thread.Sleep(1000);
 
                 usernameWrong = true;
                 while (usernameWrong)
@@ -93,7 +93,7 @@
                     BorrowBook();
                     break;
                 case 3:
-                    // Lämna tillbaka bok
+                    GiveBackBook();
                     break;
                 case 4:
                     // Mina lån
@@ -105,12 +105,9 @@
         }
         static void ShowBooks()
         {
-            int i = 0;
-
-            foreach (string book in books)
+            for (int i = 0; i < amountOfBooks.Length; i++)
             {
-                Console.WriteLine($"{i}: {book} | Amount left: {amountOfBooks[i]}");
-                i++;
+                Console.WriteLine($"{i + 1}: {books[i]} | Antal kvar: {amountOfBooks[i] - borrowedBooksAmount[i]}");
             }
         }
         static void BorrowBook()
@@ -118,28 +115,48 @@
             
             Console.Write("Vilken bok vill du låna? Ange bokens nummer:");
             int userChoice = ReadInt() - 1;
-            Console.WriteLine(userChoice);
             
             if (amountOfBooks[userChoice] < 1)
             {
                 Console.WriteLine("Det finns inga fler exemplar av den boken");
             }
             else
-            {
-                if (borrowedBooks[userChoice] == null)
-                {
-                    amountOfBooks[userChoice] = amountOfBooks[userChoice];
-                    borrowedBooks[userChoice] = books[userChoice];
-                    Console.WriteLine($"Du lånar nu boken {books[userChoice]}");
-                }
-                else
-                {
-                    Console.WriteLine("Du lånar redan den boken!");
-                }
-                                
+            {                
+                borrowedBooksAmount[userChoice] = borrowedBooksAmount[userChoice] + 1;
+                borrowedBooksNames[userChoice] = books[userChoice];
+                Console.WriteLine($"Du lånar nu boken \"{books[userChoice]}\"");                                                
             }
             
             
+        }
+        static void GiveBackBook()
+        {
+            Console.WriteLine("Just nu har du lånat dessa böcker:\n");
+            for (int i = 0; i < books.Length; i++)
+            {
+                if (borrowedBooksNames[i] == " ")
+                {
+
+                }
+                else
+                {                   
+                    Console.WriteLine($"{borrowedBooksAmount[i]} stycken \"{books[i]}\"");
+                }
+            }            
+            
+            Console.Write("Vilken bok vill du lämna tillbaka? Ange bokens nummer:");
+            int userChoice = ReadInt() - 1;
+
+            if (borrowedBooksAmount[userChoice] == 0)
+            {
+                Console.WriteLine($"Du har inga mer exemplar av \"{books[userChoice]}\" kvar");
+            }
+            else
+            {
+                borrowedBooksAmount[userChoice] = borrowedBooksAmount[userChoice] - 1;
+                borrowedBooksNames[userChoice] = borrowedBooksNames[userChoice] = " ";
+                Console.WriteLine($"Du har nu lämnat tillbaka boken \"{books[userChoice]}\"");
+            }
         }
         static int ReadInt()
         {
