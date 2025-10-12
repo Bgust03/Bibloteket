@@ -63,7 +63,24 @@
                     }
                     attempts++;
                 }
+               
+                MainMenu();
+                int userChoice = ReadInt();
             }
         } 
+        static void MainMenu()
+        {
+            Console.WriteLine("1. Visa böcker\n2. Låna bok\n3. Lämna tillbaka bok\n4. Mina lån\n5. Logga ut");
+        }
+        static int ReadInt()
+        {
+            int UserInput;
+
+            while(!int.TryParse(Console.ReadLine(), out UserInput))
+            {
+                Console.WriteLine("ogiligt val");
+            }
+            return UserInput;
+        }
     }
 }
