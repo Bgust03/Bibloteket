@@ -10,6 +10,7 @@
             bool AttemptsIsNotThree = true;
             bool usernameWrong = true;
             int usernameIndex = -1;
+            bool MainMenuRun = true;
 
             while (programRun)
             {
@@ -49,10 +50,10 @@
                     {                       
                         if (attempts == 2 && userCode != AccountCodes[usernameIndex])
                         {
-                            Console.WriteLine("Du har försökt 3 gånger, programmet startas om!");
-                            Console.ReadLine();
-                            Console.Clear();
+                            Console.WriteLine("Du har försökt 3 gånger, programmet avslutas");                            
                             AttemptsIsNotThree = false;
+                            MainMenuRun = false;
+                            programRun = false;
                             break;
                         }
                         if (userCode == AccountCodes[usernameIndex])
@@ -63,7 +64,60 @@
                     }
                     attempts++;
                 }
+
+
+                while (MainMenuRun)
+                {
+                    Console.WriteLine();
+                    MainMenu();
+                    int userChoice = ReadInt();
+                    SwitchMenu(userChoice);
+                }
             }
         } 
+        static void MainMenu()
+        {
+            Console.WriteLine("1. Visa böcker\n2. Låna bok\n3. Lämna tillbaka bok\n4. Mina lån\n5. Logga ut");
+        }
+        static void SwitchMenu(int userChoice)
+        {
+            switch(userChoice)
+            {
+                case 1:
+                    // Visa böcker
+                    break;
+                case 2:
+                    //Låna bok
+                    break;
+                case 3:
+                    // Lämna tillbaka bok
+                    break;
+                case 4:
+                    // Mina lån
+                    break;
+                case 5:
+                    // Logga ut
+                    break;
+            }
+        }
+        static int ReadInt()
+        {
+            int userInput;
+            while (true)
+            {
+                while (!int.TryParse(Console.ReadLine(), out userInput))
+                {
+                    Console.WriteLine("ogiligt val");
+                }
+                if (userInput > 5 || userInput < 1)
+                {
+                    Console.WriteLine("ogiltigt val");
+                }
+                else
+                {
+                    return userInput;                   
+                }
+            }            
+        }
     }
 }
