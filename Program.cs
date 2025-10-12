@@ -2,21 +2,21 @@
 {
     internal class Program
     {
-        static string[] books = { "Lucia är död", "Kvinnorna", "Artens överlevnad", "Hon som blev kvar", "Vargars lek" };
-        static int[] booksAmount = { 11, 9, 7, 8, 13 };
+        static string[] books = { "Lucia är död", "Kvinnorna", "Artens överlevnad", "Hon som blev kvar", "Vargars lek" }; // The bool and ararys are outside of main
+        static int[] booksAmount = { 11, 9, 7, 8, 13 };                                                                   // so that the methods can reach them
         static string[] borrowedBooks = { " ", " ", " ", " ", " " };
         static int[] borrowedBooksAmount = { 0, 0, 0, 0, 0};
         static bool mainMenuRun = true;
         static void Main(string[] args)
         {
-            string[] AccountUsernames = { "liam", "linus", "jonahs", "helena", "nemo" };
-            int[] AccountCodes = { 1234, 4321, 1337, 6789, 2244 };
+            string[] AccountUsernames = { "liam", "linus", "jonahs", "helena", "nemo" }; // Registered usernames
+            int[] AccountCodes = { 1234, 4321, 1337, 6789, 2244 };                       // and PIN-Codes
             bool programRun = true;
             bool AttemptsIsNotThree = true;
             bool usernameWrong = true;
             int usernameIndex = -1;
 
-            while (programRun)
+            while (programRun) // This section greets the user and check if the users username input is correct
             {
                 mainMenuRun = true;
                 Console.WriteLine("Välkommen till Bibloteket!\n");
@@ -28,13 +28,13 @@
                     string usernameInput = Console.ReadLine().ToLower().Trim();
                     for (int i = 0; i < AccountUsernames.Length; i++)
                     {
-                        if (usernameInput == AccountUsernames[i])
+                        if (usernameInput == AccountUsernames[i]) // Continues if the user username input matches any of the username logins
                         {
                             usernameIndex = i;
                             usernameWrong = false;
                             break;
                         }
-                        else if (i >= 4)
+                        else if (i >= 4) // Otherwise the user gets to try again
                         {
                             Console.ForegroundColor = ConsoleColor.Red;
                             Console.WriteLine("Det användarnamnet finns inte, försök igen!");
@@ -56,17 +56,17 @@
                         Console.Write("Du måste skriva ett nummer! Försök igen: ");
                         Console.ResetColor();
                     }                                           
-                    if (attempts == 2 && userCode != AccountCodes[usernameIndex])
+                    if (attempts == 2 && userCode != AccountCodes[usernameIndex]) // Shuts down the program if the user guesses wrong 3 times and isn't right on the 3:rd try
                     {
                         Console.ForegroundColor= ConsoleColor.Red;
                         Console.WriteLine("Du har försökt 3 gånger, programmet avslutas");  
                         Console.ResetColor();
                         AttemptsIsNotThree = false;
-                        mainMenuRun = false;
-                        programRun = false;
+                        mainMenuRun = false; 
+                        programRun = false; 
                         break;
                     }
-                    if (userCode == AccountCodes[usernameIndex])
+                    if (userCode == AccountCodes[usernameIndex]) // Continues the program if you are right
                     {
                         AttemptsIsNotThree = false;
                         break;
@@ -79,7 +79,7 @@
                     }                    
                     attempts++;
                 }
-                if (attempts != 2)
+                if (attempts != 2) // Prints out "you are logged in" if the user succesfully logs in
                 {
                     Console.ForegroundColor = ConsoleColor.Green;
                     Console.WriteLine("Inloggad!");
@@ -88,7 +88,7 @@
                     Console.Clear();
                 }
 
-                while (mainMenuRun)
+                while (mainMenuRun) // Runs the main menu
                 {                    
                     MainMenu();
                     int userChoice = ReadInt();
@@ -99,7 +99,7 @@
         static void MainMenu()
         {
             Console.WriteLine("1. Visa böcker\n2. Låna bok\n3. Lämna tillbaka bok\n4. Mina lån\n5. Logga ut");
-        }
+        } // Prints out the menu choices
         static void SwitchMenu(int userChoice)
         {
             switch(userChoice)
@@ -123,7 +123,7 @@
                     
                     
             }
-        }
+        }  // Takes the users menu choice and then directs them to the chosen method or logs them out
         static void ShowBooks()
         {
             Console.WriteLine();
@@ -133,7 +133,7 @@
             }
             Console.ReadLine();
             Console.Clear();
-        }
+        } // Prints out all the books and how many of them there are left
         static void BorrowBook()
         {
             Console.WriteLine();
@@ -159,7 +159,7 @@
             }
             
             
-        }
+        } // Lets the user borrow a book
         static void GiveBackBook()
         {
             Console.WriteLine("Dina lånade böcker:\n");
@@ -198,7 +198,7 @@
                 Console.ReadLine();
                 Console.Clear();
             }
-        }
+        } // Lets the user give back a book that they have borrowed
         static void BorrowedBooks()
         {
             Console.WriteLine();
@@ -223,7 +223,7 @@
             }
             Console.ReadLine();
             Console.Clear();
-        }
+        } // Prints out what books the user has borrowed
         static int ReadInt()
         {
             int userInput;
@@ -246,6 +246,6 @@
                     return userInput;                   
                 }
             }            
-        }
+        } // Receives and handles the number appropriately and then returns it
     }
 }
