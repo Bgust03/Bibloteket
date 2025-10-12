@@ -50,10 +50,10 @@
                     {                       
                         if (attempts == 2 && userCode != AccountCodes[usernameIndex])
                         {
-                            Console.WriteLine("Du har försökt 3 gånger, programmet startas om!");
-                            Console.ReadLine();
-                            Console.Clear();
+                            Console.WriteLine("Du har försökt 3 gånger, programmet avslutas");                            
                             AttemptsIsNotThree = false;
+                            MainMenuRun = false;
+                            programRun = false;
                             break;
                         }
                         if (userCode == AccountCodes[usernameIndex])
