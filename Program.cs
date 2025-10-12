@@ -166,9 +166,9 @@
         }
         static void BorrowedBooks()
         {
-            Console.WriteLine("Just nu har du lånat dessa böcker:\n");
+            int prints = 0;
             for (int i = 0; i < books.Length; i++)
-            {
+            {                
                 if (borrowedBooksNames[i] == " ")
                 {
 
@@ -176,6 +176,11 @@
                 else
                 {
                     Console.WriteLine($"{borrowedBooksAmount[i]} stycken \"{books[i]}\"");
+                    prints++;
+                }
+                if (prints == 0 && i == 4)
+                {
+                    Console.WriteLine("Du har inga lånade böcker just nu!");
                 }
             }
         }
