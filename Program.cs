@@ -84,7 +84,7 @@
             switch(userChoice)
             {
                 case 1:
-                    // Visa böcker
+                    ShowBooks();
                     break;
                 case 2:
                     //Låna bok
@@ -98,6 +98,18 @@
                 case 5:
                     // Logga ut
                     break;
+            }
+        }
+        static void ShowBooks()
+        {
+            string[] books = { "Lucia är död", "Kvinnorna", "Artens överlevnad", "Hon som blev kvar", "Vargars lek" };
+            int[] amountOfBooks = { 10, 9, 8, 3, 5 };
+            int i = 1;
+
+            foreach (string book in books)
+            {
+                Console.WriteLine($"{i}: {book} | Amount left: {amountOfBooks[i - 1]}");
+                i++;
             }
         }
         static int ReadInt()
