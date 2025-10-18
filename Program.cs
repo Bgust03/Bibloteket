@@ -4,13 +4,16 @@
     {
         static string[] books = { "Lucia är död", "Kvinnorna", "Artens överlevnad", "Hon som blev kvar", "Vargars lek" }; // The bool and ararys are outside of main
         static int[] booksAmount = { 11, 9, 7, 8, 13 };                                                                   // so that the methods can reach them
-        static string[] borrowedBooks = { " ", " ", " ", " ", " " };
-        static int[] borrowedBooksAmount = { 0, 0, 0, 0, 0};
+        static int[,] borrowedBooksAmount = { { 0, 0, 0, 0, 0 },
+                                              { 0, 0, 0, 0, 0 },
+                                              { 0, 0, 0, 0, 0 },
+                                              { 0, 0, 0, 0, 0 },
+                                              { 0, 0, 0, 0, 0 }};
         static bool mainMenuRun = true;
         static void Main(string[] args)
         {
-            string[] AccountUsernames = { "liam", "linus", "jonahs", "helena", "nemo" }; // Registered usernames
-            int[] AccountCodes = { 1234, 4321, 1337, 6789, 2244 };                       // and PIN-Codes
+            string[,] accountLogins = { { "liam", "linus", "jonahs", "helena", "nemo" },
+                                        { "1234", "4321", "1337", "6789", "2244"} };                       
             bool programRun = true;
             bool AttemptsIsNotThree = true;
             bool usernameWrong = true;
@@ -26,9 +29,9 @@
                 {
                     Console.Write("Var vänlig och skriv in ditt\nAnvändarnamn: ");
                     string usernameInput = Console.ReadLine().ToLower().Trim();
-                    for (int i = 0; i < AccountUsernames.Length; i++)
+                    for (int i = 0; i < 5; i++)
                     {
-                        if (usernameInput == AccountUsernames[i]) // Continues if the user username input matches any of the username logins
+                        if (usernameInput == accountLogins[0, i]) // Continues if the user username input matches any of the username logins
                         {
                             usernameIndex = i;
                             usernameWrong = false;
@@ -49,14 +52,8 @@
                 while (AttemptsIsNotThree)
                 {
                     Console.Write("Pin-kod: ");
-                    int userCode;                                        
-                    while (!int.TryParse(Console.ReadLine(), out userCode))
-                    {
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.Write("Du måste skriva ett nummer! Försök igen: ");
-                        Console.ResetColor();
-                    }                                           
-                    if (attempts == 2 && userCode != AccountCodes[usernameIndex]) // Shuts down the program if the user guesses wrong 3 times and isn't right on the 3:rd try
+                    string userCode = Console.ReadLine();                                                                                            
+                    if (attempts == 2 && userCode != accountLogins[1, usernameIndex]) // Shuts down the program if the user guesses wrong 3 times and isn't right on the 3:rd try
                     {
                         Console.ForegroundColor= ConsoleColor.Red;
                         Console.WriteLine("Du har försökt 3 gånger, programmet avslutas");  
@@ -66,7 +63,7 @@
                         programRun = false; 
                         break;
                     }
-                    if (userCode == AccountCodes[usernameIndex]) // Continues the program if you are right
+                    if (userCode == accountLogins[1, usernameIndex]) // Continues the program if you are right
                     {
                         AttemptsIsNotThree = false;
                         break;
@@ -92,7 +89,7 @@
                 {                    
                     MainMenu();
                     int userChoice = ReadInt();
-                    SwitchMenu(userChoice);
+                    SwitchMenu(userChoice, usernameIndex);
                 }
             }
         } 
@@ -100,7 +97,7 @@
         {
             Console.WriteLine("1. Visa böcker\n2. Låna bok\n3. Lämna tillbaka bok\n4. Mina lån\n5. Logga ut");
         } // Prints out the menu choices
-        static void SwitchMenu(int userChoice)
+        static void SwitchMenu(int userChoice, int usernameIndex)
         {
             switch(userChoice)
             {
@@ -108,13 +105,13 @@
                     ShowBooks();
                     break;
                 case 2:
-                    BorrowBook();
+                    BorrowBook(usernameIndex);
                     break;
                 case 3:
-                    GiveBackBook();
+                    GiveBackBook(usernameIndex);
                     break;
                 case 4:
-                    BorrowedBooks();
+                    BorrowedBooks(usernameIndex);
                     break;
                 case 5:
                     mainMenuRun = false;
@@ -126,16 +123,31 @@
         }  // Takes the users menu choice and then directs them to the chosen method or logs them out
         static void ShowBooks()
         {
+            ResetAmountOfBooks();
             Console.WriteLine();
             for (int i = 0; i < booksAmount.Length; i++)
             {
-                Console.WriteLine($"{i + 1}: {books[i]} | Antal kvar: {booksAmount[i] - borrowedBooksAmount[i]}");               
+                for (int j = 0; j < booksAmount.Length; j++)
+                {
+                    booksAmount[i] -= borrowedBooksAmount[j, i];               
+                }
+                Console.WriteLine($"{i + 1}: {books[i]} | Antal kvar: {booksAmount[i]}");
             }
             Console.ReadLine();
             Console.Clear();
         } // Prints out all the books and how many of them there are left
-        static void BorrowBook()
-        {
+        static void BorrowBook(int usernameIndex)
+        {                        
+            ResetAmountOfBooks();
+            Console.WriteLine();
+            for (int i = 0; i < booksAmount.Length; i++)
+            {
+                for (int j = 0; j < booksAmount.Length; j++)
+                {
+                    booksAmount[i] -= borrowedBooksAmount[j, i];
+                }
+                Console.WriteLine($"{i + 1}: {books[i]} | Antal kvar: {booksAmount[i]}");
+            }
             Console.WriteLine();
             Console.Write("Vilken bok vill du låna? Ange bokens nummer:");
             int userChoice = ReadInt() - 1;
@@ -150,9 +162,7 @@
             }
             else
             {                
-                borrowedBooksAmount[userChoice] = borrowedBooksAmount[userChoice] + 1;
-                booksAmount[userChoice] = booksAmount[userChoice] - 1;
-                borrowedBooks[userChoice] = books[userChoice];
+                borrowedBooksAmount[usernameIndex, userChoice] = borrowedBooksAmount[usernameIndex, userChoice] + 1;                                
                 Console.WriteLine($"Du lånar nu boken \"{books[userChoice]}\"");
                 Console.ReadLine();
                 Console.Clear();
@@ -160,18 +170,18 @@
             
             
         } // Lets the user borrow a book
-        static void GiveBackBook()
+        static void GiveBackBook(int usernameIndex)
         {
             Console.WriteLine("Dina lånade böcker:\n");
             for (int i = 0; i < books.Length; i++)
             {
-                if (borrowedBooks[i] == " ")
+                if (borrowedBooksAmount[usernameIndex, i] == 0)
                 {
 
                 }
                 else
                 {                   
-                    Console.WriteLine($"{borrowedBooksAmount[i]} stycken \"{books[i]}\"");
+                    Console.WriteLine($"{borrowedBooksAmount[usernameIndex, i]} stycken \"{books[i]}\"");
                 }
             }
 
@@ -179,7 +189,7 @@
             Console.Write("Vilken bok vill du lämna tillbaka? Ange bokens nummer:");
             int userChoice = ReadInt() - 1;
 
-            if (borrowedBooksAmount[userChoice] == 0)
+            if (borrowedBooksAmount[usernameIndex, userChoice] == 0)
             {
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine($"Du har inga mer exemplar av \"{books[userChoice]}\" kvar");
@@ -189,29 +199,25 @@
             }
             else
             {
-                borrowedBooksAmount[userChoice] = borrowedBooksAmount[userChoice] - 1;
-                if (borrowedBooksAmount[userChoice] == 0)
-                {
-                    borrowedBooks[userChoice] = borrowedBooks[userChoice] = " ";
-                }                
+                borrowedBooksAmount[usernameIndex, userChoice] = borrowedBooksAmount[usernameIndex, userChoice] - 1;                              
                 Console.WriteLine($"Du har nu lämnat tillbaka boken \"{books[userChoice]}\"");
                 Console.ReadLine();
                 Console.Clear();
             }
         } // Lets the user give back a book that they have borrowed
-        static void BorrowedBooks()
+        static void BorrowedBooks(int usernameIndex)
         {
             Console.WriteLine();
             int prints = 0;
             for (int i = 0; i < books.Length; i++)
             {                
-                if (borrowedBooks[i] == " ")
+                if (borrowedBooksAmount[usernameIndex, i] == 0)
                 {
 
                 }
                 else
                 {
-                    Console.WriteLine($"{borrowedBooksAmount[i]} stycken \"{books[i]}\"");                    
+                    Console.WriteLine($"{borrowedBooksAmount[usernameIndex, i]} stycken \"{books[i]}\"");                    
                     prints++;
                 }
                 if (prints == 0 && i == 4)
@@ -247,5 +253,13 @@
                 }
             }            
         } // Receives and handles the number appropriately and then returns it
+        static void ResetAmountOfBooks()
+        {
+            booksAmount[0] = 11;
+            booksAmount[1] = 9;
+            booksAmount[2] = 7;
+            booksAmount[3] = 8;
+            booksAmount[4] = 13;
+        }
     }
 }
